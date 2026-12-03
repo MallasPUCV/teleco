@@ -426,43 +426,37 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 // ===== CLIC NORMAL DEL RAMO =====
-                if (
-                    unlocked ||
-                    approved.includes(course.code)
-                ) {
+                div.addEventListener(
+                    "click",
+                    () => {
 
-                    div.addEventListener(
-                        "click",
-                        () => {
+                        if (
+                            approved.includes(
+                                course.code
+                            )
+                        ) {
 
-                            if (
-                                approved.includes(
-                                    course.code
-                                )
-                            ) {
-
-                                removeWithDependents(
-                                    course.code
-                                );
-
-                            } else {
-
-                                approved.push(
-                                    course.code
-                                );
-                            }
-
-                            localStorage.setItem(
-                                STORAGE_KEY,
-                                JSON.stringify(
-                                    approved
-                                )
+                            removeWithDependents(
+                                course.code
                             );
 
-                            render();
+                        } else {
+
+                            approved.push(
+                                course.code
+                            );
                         }
-                    );
-                }
+
+                        localStorage.setItem(
+                            STORAGE_KEY,
+                            JSON.stringify(
+                                approved
+                            )
+                        );
+
+                        render();
+                    }
+                );
 
                 semDiv.appendChild(div);
             });
