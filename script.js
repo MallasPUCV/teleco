@@ -375,6 +375,41 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.createElement("h2");
 
             title.textContent = `S${sem}`;
+            title.classList.add("semester-title");
+
+            // ===== CLIC EN EL TITULO: APROBAR / DESAPROBAR EL SEMESTRE =====
+            title.addEventListener("click", () => {
+                const courses = semesters[sem];
+
+                // Ramos desbloqueados del semestre que aún no están aprobados.
+                const availableCourses = courses.filter(course => {
+                    return isUnlocked(course) && !getActiveApproved().includes(course.code);
+                });
+
+                if (availableCourses.length > 0) {
+                    // Si hay ramos disponibles sin aprobar, aprobarlos todos.
+                    availableCourses.forEach(course => {
+                        const currentApproved = getActiveApproved();
+                        if (!currentApproved.includes(course.code)) {
+                            currentApproved.push(course.code);
+                        }
+                    });
+                } else {
+                    // Si no queda ninguno, desmarcar los ramos del semestre (en cascada).
+                    courses.forEach(course => {
+                        if (getActiveApproved().includes(course.code)) {
+                            removeWithDependents(course.code);
+                        }
+                    });
+                }
+
+                // En modo edición nunca se guarda el avance.
+                if (!editMode) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(approved));
+                }
+
+                render();
+            });
 
             semDiv.appendChild(title);
 
